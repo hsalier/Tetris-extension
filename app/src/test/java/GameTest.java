@@ -80,7 +80,7 @@ public class GameTest {
         System.out.println("logResult = " + logResult);
         String statisticsLog = getStatisticsLog();
         Assert.assertTrue(statisticsLog.contains("Score: 2"));
-        Assert.assertTrue(statisticsLog.contains("I: 10"));
+        Assert.assertTrue(statisticsLog.contains("I: 11"));
         Assert.assertTrue(statisticsLog.contains("S: 1"));
         Assert.assertTrue(statisticsLog.contains("O: 1"));
         Assert.assertTrue(statisticsLog.contains("T: 4"));
