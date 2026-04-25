@@ -31,7 +31,7 @@ public class Tetris extends JFrame implements GGActListener {
 
     private String[] blockPieces = null;
     private int blockPieceIndex = 0;
-    static Logger logger = new Logger();
+    Logger logger = new Logger();
 
     /**
      * Initialise object
