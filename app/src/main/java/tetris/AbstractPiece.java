@@ -21,7 +21,7 @@ abstract class AbstractPiece extends Actor {
     protected int autoBlockIndex = 0;
 
     //constructor to be instantiated in subclasses
-    AbstractPiece(Tetris board, BlockPieces blockPiece){
+    AbstractPiece(TetrisBoard board, BlockPieces blockPiece){
         super();
         this.board = board;
         this.blockPiece = blockPiece;
