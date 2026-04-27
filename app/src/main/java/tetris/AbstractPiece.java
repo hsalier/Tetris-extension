@@ -8,9 +8,9 @@ import java.util.ArrayList;
 abstract class AbstractPiece extends Actor {
     //this may have to be unique to each piece
    protected BlockPieces blockPiece;
-    protected Location[][] rotationLocation = new Location[4][4];
-    protected Location[][] relativeHighlightLocations = new Location[3][2];
-    protected Location[][] absoluteHighlightLocations = new Location[3][2];
+    protected Location[][] rotationLocation = new Location[][];
+    protected Location[][] relativeHighlightLocations = new Location[][];
+    protected Location[][] absoluteHighlightLocations = new Location[][];
 
     protected TetrisBoard board;
     protected boolean isStarting;
@@ -27,6 +27,7 @@ abstract class AbstractPiece extends Actor {
         this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
+        this.nb=0;
         this.blocks = new ArrayList<TetroBlock>();
         this.autoBlockMove = "";
         this.autoBlockIndex = 0;
@@ -45,6 +46,7 @@ abstract class AbstractPiece extends Actor {
      */
     public void act() {
         if (isStarting) {
+            //**change tetroblock shoudln't be here maybe
             for (TetroBlock a : blocks) {
                 Location loc =
                         new Location(getX() + a.getRelativeLocation(0).x, getY() + a.getRelativeLocation(0).y);
