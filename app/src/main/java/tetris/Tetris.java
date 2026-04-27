@@ -11,7 +11,7 @@ import java.awt.event.KeyEvent;
 import java.awt.*;
 import javax.swing.*;
 
-public class Tetris extends JFrame implements GGActListener {
+public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     public static final String statisticsFilePath = "statistics.txt";
     private Actor currentBlock = null;  // Currently active block
     private BlockFactory blockFactory;   // block in preview window
@@ -83,13 +83,13 @@ public class Tetris extends JFrame implements GGActListener {
     }
 
 
-
+    @Override
     /**
      * highlight for a specific location. Check and use the appropriate color
      * @param location
      * @param highlight
      */
-    void highlightLocations(Location location, boolean highlight) {
+    public void highlightLocations(Location location, boolean highlight) {
         if (highlight) {
             gameGrid1.getBg().fillCell(location, Color.YELLOW);
         } else {
@@ -106,10 +106,12 @@ public class Tetris extends JFrame implements GGActListener {
         gameGrid1.setSimulationPeriod(defaultSimulationPeriod());
     }
 
+    @Override
     public void speedup() {
         gameGrid1.setSimulationPeriod(MANUAL_DROP_SIMULATION_PERIOD);
     }
 
+    @Override
     /**
      * Check if a specific location is within the game grid
      * @param location
@@ -124,6 +126,13 @@ public class Tetris extends JFrame implements GGActListener {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public void onBlockLanded() {
+        currentBlock = blockFactory.createRandomTetrisBlock();
+        gameGrid1.addActor(currentBlock, new Location(6, 0));
+        moveToNextTetris(currentBlock);
     }
 
     /**
@@ -305,10 +314,11 @@ public class Tetris extends JFrame implements GGActListener {
         scoreText.setText(score + " points");
     }
 
+    @Override
     /**
      * Display the game over
      */
-    void gameOver() {
+    public void gameOver() {
         gameGrid1.addActor(new Actor("sprites/gameover.gif"), new Location(5, 5));
         gameGrid1.doPause();
         if (isAuto) {

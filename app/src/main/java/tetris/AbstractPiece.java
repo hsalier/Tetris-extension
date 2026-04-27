@@ -7,31 +7,27 @@ import java.util.ArrayList;
 //Abstract class where the different pieces can inherit for to reduce repeated code
 abstract class AbstractPiece extends Actor {
     //this may have to be unique to each piece
-    protected BlockPieces blockPiece;
-    protected Location[][] rotationLocation = new Location[][];
-    protected Location[][] relativeHighlightLocations = new Location[][];
-    protected Location[][] absoluteHighlightLocations = new Location[][];
+   protected BlockPieces blockPiece;
+    protected Location[][] rotationLocation = new Location[4][4];
+    protected Location[][] relativeHighlightLocations = new Location[3][2];
+    protected Location[][] absoluteHighlightLocations = new Location[3][2];
 
-    protected Tetris tetris;
-    protected TetroBlock tetroBlock;
+    protected TetrisBoard board;
     protected boolean isStarting;
     protected int rotationId;
     protected int nb;
     protected ArrayList<TetroBlock> blocks;
-    protected Actor nextTetrisBlock = null;
     protected String autoBlockMove = "";
     protected int autoBlockIndex = 0;
 
     //constructor to be instantiated in subclasses
-    AbstractPiece(Tetris tetris, BlockPieces blockPiece){
+    AbstractPiece(TetrisBoard board, BlockPieces blockPiece){
         super();
-        this.tetris = tetris;
+        this.board = board;
         this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
-        this.nb = 0;
         this.blocks = new ArrayList<TetroBlock>();
-        this.nextTetrisBlock = null;
         this.autoBlockMove = "";
         this.autoBlockIndex = 0;
     }
@@ -61,18 +57,13 @@ abstract class AbstractPiece extends Actor {
             autoMove();
         } else {
             setDirection(90);
-            if (nb == 1)
-                //nb tells tetris hit the ground
-                //tetris tells block factory to create a new block
-                nextTetrisBlock = tetris.createRandomTetrisBlock();
 
             if (!advance()) {
                 if (nb == 0)  // Game is over when tetrisBlock cannot fall down
-                    tetris.gameOver();
+                    board.gameOver();
                 else {
                     setActEnabled(false);
-                    gameGrid.addActor(nextTetrisBlock, new Location(6, 0));
-                    tetris.moveToNextTetris(nextTetrisBlock);
+                    board.onBlockLanded();
                 }
             }
             nb++;
@@ -96,7 +87,7 @@ abstract class AbstractPiece extends Actor {
                     Location location = new Location(getX() + highlightLocation.getX(), getY() + highlightLocation.getY());
                     absoluteHighlightLocations[i][j] = location;
                 }
-                tetris.highlightLocations(absoluteHighlightLocations[i][j], isHighlight);
+                board.highlightLocations(absoluteHighlightLocations[i][j], isHighlight);
             }
         }
     }
@@ -183,7 +174,7 @@ abstract class AbstractPiece extends Actor {
     void drop() {
         if (isStarting)
             return;
-        tetris.speedup();
+        board.speedup();
     }
 
     private boolean canRotate(int rotationId) {
@@ -195,7 +186,7 @@ abstract class AbstractPiece extends Actor {
             TetroBlock block =
                     (TetroBlock) (gameGrid.getOneActorAt(loc, TetroBlock.class));
 
-            if (!tetris.isInsideBoundary(loc)) {
+            if (!board.isInsideBoundary(loc)) {
                 // outside the grid boundary
                 return false;
             }

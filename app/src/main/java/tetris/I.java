@@ -12,8 +12,8 @@ class I extends AbstractPiece {
     // private Location[][] absoluteHighlightLocations = new Location[4][1];
 
     //set class u also set the rotation
-    I(Tetris tetris, BlockPieces blockPiece) {
-        super(tetris, blockPiece);
+    I(TetrisBoard board) {
+        super(board, BlockPieces.I);
         // rotationId 0
         rotationLocation[0][0] = new Location(new Location(0, 0));
         rotationLocation[1][0] = new Location(new Location(1, 0));

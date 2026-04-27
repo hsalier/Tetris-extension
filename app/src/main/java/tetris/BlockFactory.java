@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class BlockFactory {
 
-    private Tetris tetris;
+    private TetrisBoard board;
     private GameGrid previewGrid;
     private boolean isAuto;
 
@@ -21,8 +21,8 @@ public class BlockFactory {
     private Actor blockPreview;
 
 
-    public BlockFactory(Properties properties, Tetris tetris, GameGrid previewGrid) {
-            this.tetris = tetris;
+    public BlockFactory(Properties properties, TetrisBoard board, GameGrid previewGrid) {
+            this.board = board;
             this.previewGrid = previewGrid;
             this.isAuto = Boolean.parseBoolean(properties.getProperty("isAuto"));
 
@@ -72,66 +72,66 @@ public class BlockFactory {
         BlockPieces randomBlockPiece = getNextBlock();
         switch (randomBlockPiece) {
             case BlockPieces.I:
-                t = new I(tetris);
+                t = new I(board);
                 if (isAuto) {
                     ((I) t).setAutoBlockMove(currentBlockMove);
                 }
 
-                I previewI = new I(tetris);
+                I previewI = new I(board);
                 previewI.display(previewGrid, new Location(2, 1));
                 blockPreview = previewI;
                 break;
             case BlockPieces.J:
-                t = new J(tetris);
+                t = new J(board);
                 if (isAuto) {
                     ((J) t).setAutoBlockMove(currentBlockMove);
                 }
-                J previewJ = new J(tetris);
+                J previewJ = new J(board);
                 previewJ.display(previewGrid, new Location(2, 1));
                 blockPreview = previewJ;
                 break;
             case BlockPieces.L:
-                t = new L(tetris);
+                t = new L(board);
                 if (isAuto) {
                     ((L) t).setAutoBlockMove(currentBlockMove);
                 }
-                L previewL = new L(tetris);
+                L previewL = new L(board);
                 previewL.display(previewGrid, new Location(2, 1));
                 blockPreview = previewL;
                 break;
             case BlockPieces.O:
-                t = new O(tetris);
+                t = new O(board);
                 if (isAuto) {
                     ((O) t).setAutoBlockMove(currentBlockMove);
                 }
-                O previewO = new O(tetris);
+                O previewO = new O(board);
                 previewO.display(previewGrid, new Location(2, 1));
                 blockPreview = previewO;
                 break;
             case BlockPieces.S:
-                t = new S(tetris);
+                t = new S(board);
                 if (isAuto) {
                     ((S) t).setAutoBlockMove(currentBlockMove);
                 }
-                S previewS = new S(tetris);
+                S previewS = new S(board);
                 previewS.display(previewGrid, new Location(2, 1));
                 blockPreview = previewS;
                 break;
             case BlockPieces.T:
-                t = new T(tetris);
+                t = new T(board);
                 if (isAuto) {
                     ((T) t).setAutoBlockMove(currentBlockMove);
                 }
-                T previewT = new T(tetris);
+                T previewT = new T(board);
                 previewT.display(previewGrid, new Location(2, 1));
                 blockPreview = previewT;
                 break;
             case BlockPieces.Z:
-                t = new Z(tetris);
+                t = new Z(board);
                 if (isAuto) {
                     ((Z) t).setAutoBlockMove(currentBlockMove);
                 }
-                Z previewZ = new Z(tetris);
+                Z previewZ = new Z(board);
                 previewZ.display(previewGrid, new Location(2, 1));
                 blockPreview = previewZ;
                 break;
