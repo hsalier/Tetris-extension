@@ -1,4 +1,7 @@
 package tetris;
+import ch.aplu.jgamegrid.Actor;
 
-public class AbstractPiece {
+//Abstract class where the different pieces can inherit for to reduce repeated code
+public class AbstractPiece extends Actor {
+
 }
