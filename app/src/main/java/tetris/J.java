@@ -67,6 +67,7 @@ class J extends Actor {
     /**
      * The game is called in a run loop, this method for a block is called every 1/30 seconds as the starting point
      */
+    //add this to the abstract piece class too
     public void act() {
         if (isStarting) {
             for (TetroBlock a : blocks) {
