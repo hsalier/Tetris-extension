@@ -5,14 +5,15 @@ import java.sql.Array;
 import java.util.ArrayList;
 
 //Abstract class where the different pieces can inherit for to reduce repeated code
-abstract class AbstractPiece extends Actor {
+abstract class AbstractPiece extends TetroBlock {
     //this may have to be unique to each piece
-   protected BlockPieces blockPiece;
+    protected BlockPieces blockPiece;
     protected Location[][] rotationLocation = new Location[4][4];
     protected Location[][] relativeHighlightLocations = new Location[3][2];
     protected Location[][] absoluteHighlightLocations = new Location[3][2];
 
     protected Tetris tetris;
+    protected TetroBlock tetroBlock;
     protected boolean isStarting;
     protected int rotationId;
     protected int nb;
@@ -25,6 +26,7 @@ abstract class AbstractPiece extends Actor {
     AbstractPiece(Tetris tetris, BlockPieces blockPiece){
         super();
         this.tetris = tetris;
+        this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
         this.blocks = new ArrayList<TetroBlock>();
@@ -59,6 +61,8 @@ abstract class AbstractPiece extends Actor {
         } else {
             setDirection(90);
             if (nb == 1)
+                //nb tells tetris hit the ground
+                //tetris tells block factory to create a new block
                 nextTetrisBlock = tetris.createRandomTetrisBlock();
 
             if (!advance()) {
