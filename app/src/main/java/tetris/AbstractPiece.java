@@ -7,10 +7,10 @@ import java.util.ArrayList;
 //Abstract class where the different pieces can inherit for to reduce repeated code
 abstract class AbstractPiece extends Actor {
     //this may have to be unique to each piece
-   protected BlockPieces blockPiece;
-    protected Location[][] rotationLocation = new Location[][];
-    protected Location[][] relativeHighlightLocations = new Location[][];
-    protected Location[][] absoluteHighlightLocations = new Location[][];
+    protected BlockPieces blockPiece;
+    protected Location[][] rotationLocation;
+    protected Location[][] relativeHighlightLocations;
+    protected Location[][] absoluteHighlightLocations;
 
     protected TetrisBoard board;
     protected boolean isStarting;

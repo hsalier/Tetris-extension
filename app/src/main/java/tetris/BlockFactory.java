@@ -57,7 +57,7 @@ public class BlockFactory {
     /**
      * create a block and assign to a preview mode
      */
-    Actor createRandomTetrisBlock() {
+    AbstractPiece createRandomTetrisBlock() {
         if (blockPreview != null)
             blockPreview.removeSelf();
 
@@ -68,7 +68,7 @@ public class BlockFactory {
         }
 
         blockActionIndex++;
-        Actor t = null;
+        AbstractPiece t = null;
         BlockPieces randomBlockPiece = getNextBlock();
         switch (randomBlockPiece) {
             case BlockPieces.I:
