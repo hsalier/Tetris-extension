@@ -50,7 +50,7 @@ public class BlockFactory {
             return piece;
         }
 
-        int rnd = random.nextInt(7);
+        int rnd = random.nextInt(BlockPieces.values().length);
         return BlockPieces.values()[rnd];
     }
 
@@ -91,7 +91,9 @@ public class BlockFactory {
             case S -> new S(board);
             case T -> new T(board);
             case Z -> new Z(board);
-            // PLACEHOLDER: New pieces
+            case CROSS -> new Cross(board);
+            case PLUS -> new Plus(board);
+            case SLASH -> new Slash(board);
         };
     }
 

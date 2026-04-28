@@ -9,7 +9,7 @@ class O extends AbstractPiece {
     O(TetrisBoard board) {
         super(board, BlockPieces.O);
 
-        rotationLocation = new Location[4][4];
+        rotationLocation = new Location[4][1];
         relativeHighlightLocations = new Location[2][2];
         absoluteHighlightLocations = new Location[2][2];
 
@@ -18,21 +18,6 @@ class O extends AbstractPiece {
         rotationLocation[1][0] = new Location(new Location(1, 0));
         rotationLocation[2][0] = new Location(new Location(1, 1));
         rotationLocation[3][0] = new Location(new Location(0, 1));
-        // rotationId 1
-        rotationLocation[0][1] = new Location(new Location(0, 0));
-        rotationLocation[1][1] = new Location(new Location(1, 0));
-        rotationLocation[2][1] = new Location(new Location(1, 1));
-        rotationLocation[3][1] = new Location(new Location(0, 1));
-        // rotationId 2
-        rotationLocation[0][2] = new Location(new Location(0, 0));
-        rotationLocation[1][2] = new Location(new Location(1, 0));
-        rotationLocation[2][2] = new Location(new Location(1, 1));
-        rotationLocation[3][2] = new Location(new Location(0, 1));
-        // rotationId 3
-        rotationLocation[0][3] = new Location(new Location(0, 0));
-        rotationLocation[1][3] = new Location(new Location(1, 0));
-        rotationLocation[2][3] = new Location(new Location(1, 1));
-        rotationLocation[3][3] = new Location(new Location(0, 1));
 
         for (int i = 0; i < rotationLocation.length; i++)
             blocks.add(new TetroBlock(blockPiece.getBlockIndex(), rotationLocation[i]));
@@ -41,5 +26,10 @@ class O extends AbstractPiece {
         relativeHighlightLocations[1][0] = new Location(new Location(1, 0));
         relativeHighlightLocations[0][1] = new Location(new Location(0, 1));
         relativeHighlightLocations[1][1] = new Location(new Location(1, 1));
+    }
+
+    @Override
+    public boolean isRotatable() {
+        return false;
     }
 }
