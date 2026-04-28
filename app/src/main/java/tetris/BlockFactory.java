@@ -66,77 +66,33 @@ public class BlockFactory {
         if (blockActions.length > blockActionIndex) {
             currentBlockMove = blockActions[blockActionIndex];
         }
-
         blockActionIndex++;
-        AbstractPiece t = null;
-        BlockPieces randomBlockPiece = getNextBlock();
-        switch (randomBlockPiece) {
-            case BlockPieces.I:
-                t = new I(board);
-                if (isAuto) {
-                    ((I) t).setAutoBlockMove(currentBlockMove);
-                }
 
-                I previewI = new I(board);
-                previewI.display(previewGrid, new Location(2, 1));
-                blockPreview = previewI;
-                break;
-            case BlockPieces.J:
-                t = new J(board);
-                if (isAuto) {
-                    ((J) t).setAutoBlockMove(currentBlockMove);
-                }
-                J previewJ = new J(board);
-                previewJ.display(previewGrid, new Location(2, 1));
-                blockPreview = previewJ;
-                break;
-            case BlockPieces.L:
-                t = new L(board);
-                if (isAuto) {
-                    ((L) t).setAutoBlockMove(currentBlockMove);
-                }
-                L previewL = new L(board);
-                previewL.display(previewGrid, new Location(2, 1));
-                blockPreview = previewL;
-                break;
-            case BlockPieces.O:
-                t = new O(board);
-                if (isAuto) {
-                    ((O) t).setAutoBlockMove(currentBlockMove);
-                }
-                O previewO = new O(board);
-                previewO.display(previewGrid, new Location(2, 1));
-                blockPreview = previewO;
-                break;
-            case BlockPieces.S:
-                t = new S(board);
-                if (isAuto) {
-                    ((S) t).setAutoBlockMove(currentBlockMove);
-                }
-                S previewS = new S(board);
-                previewS.display(previewGrid, new Location(2, 1));
-                blockPreview = previewS;
-                break;
-            case BlockPieces.T:
-                t = new T(board);
-                if (isAuto) {
-                    ((T) t).setAutoBlockMove(currentBlockMove);
-                }
-                T previewT = new T(board);
-                previewT.display(previewGrid, new Location(2, 1));
-                blockPreview = previewT;
-                break;
-            case BlockPieces.Z:
-                t = new Z(board);
-                if (isAuto) {
-                    ((Z) t).setAutoBlockMove(currentBlockMove);
-                }
-                Z previewZ = new Z(board);
-                previewZ.display(previewGrid, new Location(2, 1));
-                blockPreview = previewZ;
-                break;
+        BlockPieces piece = getNextBlock();
+        AbstractPiece t = instantiatePiece(piece);
+
+        if (isAuto) {
+            t.setAutoBlockMove(currentBlockMove);
         }
+
+        AbstractPiece preview = instantiatePiece(piece);
+        preview.display(previewGrid, new Location(2, 1));
+        blockPreview = preview;
+
         return t;
+    }
+
+    private AbstractPiece instantiatePiece(BlockPieces piece) {
+        return switch (piece) {
+            case I -> new I(board);
+            case J -> new J(board);
+            case L -> new L(board);
+            case O -> new O(board);
+            case S -> new S(board);
+            case T -> new T(board);
+            case Z -> new Z(board);
+            // PLACEHOLDER: New pieces
+        };
     }
 
     public void reset() {
