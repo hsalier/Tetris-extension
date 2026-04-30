@@ -15,31 +15,53 @@ public class BlockFactory {
 
     private Random random;
     private String[] blockPieces;
-    private int blockPieceIndex;
     private String[] blockActions;
+    private int blockPieceIndex;
     private int blockActionIndex;
     private Actor blockPreview;
     private boolean feat1Active;
 
+    private boolean feat2Active;
+    private Location[] spawnLocs;
+    private String[] spawnSpeeds;
+    private int spawnLocIndex;
+    private int spawnSpeedsIndex;
 
     public BlockFactory(Properties properties, TetrisBoard board, GameGrid previewGrid) {
             this.board = board;
             this.previewGrid = previewGrid;
             this.isAuto = Boolean.parseBoolean(properties.getProperty("isAuto"));
+
             /* makes it so only og7 show when feature1 is inactive */
             this.feat1Active = "active".equals(properties.getProperty("features.1", "inactive"));
-
+            this.feat2Active = "active".equals(properties.getProperty("features.2", "inactive"));
             this.random = new Random(30006);
 
             String blockActionProperty = properties.getProperty("actions", "");
             this.blockActions = blockActionProperty.split(",");
-
             String blockPieceProperty = properties.getProperty("pieces", "");
             this.blockPieces = blockPieceProperty.split(",");
 
             this.blockActionIndex = 0;
             this.blockPieceIndex = 0;
             this.blockPreview = null;
+
+            /* populate spawn loc and speed for feat 2 */
+            String locationProp = properties.getProperty("locations", "");
+            //parse string into locations
+            if(!locationProp.isEmpty()){
+                String[] locParts = locationProp.split(";");
+                spawnLocs = new Location[locParts.length];
+                //populate spawnLocs
+                for(int i=0; i<locParts.length; i++){
+                    String[] coords = locParts[i].split("-");
+                    spawnLocs[i] = new Location(Integer.parseInt(coords[0]), Integer.parseInt(coords[1]));
+                }
+            }else{
+                spawnLocs = new Location[0];
+            }
+            this.spawnLocIndex = 0;
+            this.spawnSpeedsIndex = 0;
     }
 
     /**
@@ -61,7 +83,8 @@ public class BlockFactory {
     /**
      * create a block and assign to a preview mode
      */
-    AbstractPiece createRandomTetrisBlock() {
+    //returns piece type, spawn location and spwan speed of piece
+    SpawnInfo createRandomTetrisBlock() {
         if (blockPreview != null)
             blockPreview.removeSelf();
 
@@ -79,11 +102,28 @@ public class BlockFactory {
             t.setAutoBlockMove(currentBlockMove);
         }
 
+        //determine spawn locatin of piece
+        Location spawnLocation;
+        if(feat2Active && spawnLocIndex < spawnLocs.length){
+            spawnLocation = spawnLocs[spawnLocIndex];
+            spawnLocIndex++;
+        }else{
+            //default spawn location if feat2 not active
+            spawnLocation = new Location(6,0);
+        }
+
+        //determine speed
+        int speed = 1; //1='normal' speed
+        if(feat2Active && spawnSpeedsIndex < spawnSpeeds.length){
+            speed = Integer.parseInt(spawnSpeeds[spawnSpeedsIndex]);
+            spawnSpeedsIndex++;
+        }
+
         AbstractPiece preview = instantiatePiece(piece);
         preview.display(previewGrid, new Location(2, 1));
         blockPreview = preview;
 
-        return t;
+        return new SpawnInfo(t, spawnLocation, speed);
     }
 
     private AbstractPiece instantiatePiece(BlockPieces piece) {
