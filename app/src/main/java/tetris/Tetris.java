@@ -203,12 +203,12 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
      * Display the game over
      */
     public void gameOver() {
-        statsManager.finaliseRound(STATISTICS_FILE_PATH);
         gameGrid1.addActor(new Actor(GAMEOVER_SPRITE_PATH), new Location(5, 5));
         gameGrid1.doPause();
         if (isAuto) {
             gameGrid1.doPause();
         }
+        statsManager.finaliseRound(STATISTICS_FILE_PATH);
     }
 
     /**
@@ -222,13 +222,13 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         gameGrid2.refresh();
         gameGrid2.delay(getDelayTime());
 
+        statsManager.nextRound();
+
         blockFactory.reset();
         currentBlock = blockFactory.createRandomTetrisBlock();
-
         gameGrid1.addActor(currentBlock, new Location(6, 0));
         gameGrid1.doRun();
         gameGrid1.requestFocus();
-        statsManager.nextRound();
         showScore(statsManager.getScore());
     }
 

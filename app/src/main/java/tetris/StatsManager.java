@@ -43,7 +43,6 @@ public class StatsManager {
 
     // Save current round to StringBuilder, then reset for next round
     public void nextRound() {
-        saveCurrentRound();
         roundNumber++;
         initRound();
     }
