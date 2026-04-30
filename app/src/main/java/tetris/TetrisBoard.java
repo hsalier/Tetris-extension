@@ -8,4 +8,5 @@ public interface TetrisBoard {
     void gameOver();
     void speedup();
     void highlightLocations(Location l, boolean highlight);
+    void prepNextBlock();
 }

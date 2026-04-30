@@ -16,6 +16,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     private final StatsManager statsManager;
 
     private boolean isAuto = false;
+    private SpawnInfo nextSpawnInfo = null;
 
     private int MANUAL_SIMULATION_PERIOD = 300;
     private int MANUAL_DROP_SIMULATION_PERIOD = 50;
@@ -128,12 +129,13 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
 
     @Override
     public void onBlockLanded() {
-        SpawnInfo info = blockFactory.createRandomTetrisBlock();
-        currentBlock = info.getPiece();
-        currentBlock.setFallspeed(info.getSpeed());
-        gameGrid1.addActor(currentBlock, info.getSpawnLoc());
-        statsManager.recordPiece(currentBlock.getBlockPiece());
-        moveToNextTetris(currentBlock);
+        if(nextSpawnInfo != null){
+            currentBlock = nextSpawnInfo.getPiece();
+            currentBlock.setFallspeed(nextSpawnInfo.getSpeed());
+            gameGrid1.addActor(currentBlock, nextSpawnInfo.getSpawnLoc());
+            statsManager.recordPiece(currentBlock.getBlockPiece());
+            moveToNextTetris(currentBlock);
+        }
     }
 
     /**
@@ -246,6 +248,11 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         } else {
             return 2000;
         }
+    }
+
+    @Override
+    public void prepNextBlock(){
+        nextSpawnInfo = blockFactory.createRandomTetrisBlock();
     }
 
     // AUTO GENERATED - do not modify//GEN-BEGIN:variables

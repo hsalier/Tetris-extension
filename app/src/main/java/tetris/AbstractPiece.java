@@ -64,6 +64,9 @@ abstract class AbstractPiece extends Actor {
             autoMove();
         } else {
             setDirection(90);
+            if(nb == 1){
+                board.prepNextBlock();
+            }
             //fall speed
             for (int i = 0; i < fallspeed; i++){
                 if (!advance()) {
