@@ -33,6 +33,10 @@ abstract class AbstractPiece extends Actor {
         this.autoBlockIndex = 0;
     }
 
+    public BlockPieces getBlockPiece() {
+        return blockPiece;
+    }
+
     public String toString() {
         return "Block: " + blockPiece.getBlockName() + ". Location: " + getX() + "-" + getY() + ". Rotation: " + rotationId;
     }
@@ -52,7 +56,7 @@ abstract class AbstractPiece extends Actor {
                         new Location(getX() + a.getRelativeLocation(0).x, getY() + a.getRelativeLocation(0).y);
                 gameGrid.addActor(a, loc);
             }
-            hightlightLocation(true);
+            highlightLocation(true);
             isStarting = false;
             nb = 0;
         } else if (canAutoPlay()) {
@@ -72,7 +76,7 @@ abstract class AbstractPiece extends Actor {
         }
 
         if (nb == 4) {
-            hightlightLocation(false);
+            highlightLocation(false);
         }
     }
 
@@ -81,7 +85,7 @@ abstract class AbstractPiece extends Actor {
      * @param isHighlight turn on or off the highlight
      */
     //add this
-    protected void hightlightLocation(boolean isHighlight) {
+    protected void highlightLocation(boolean isHighlight) {
         for (int i = 0; i < relativeHighlightLocations.length; i++) {
             for (int j = 0; j < relativeHighlightLocations[i].length; j++) {
                 if (isHighlight) {
@@ -268,7 +272,4 @@ abstract class AbstractPiece extends Actor {
         for (TetroBlock a : blocks)
             a.removeSelf();
     }
-
-
-
 }

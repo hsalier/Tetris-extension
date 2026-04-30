@@ -3,26 +3,23 @@ package tetris;// Tetris.java
 import ch.aplu.jgamegrid.*;
 import tetris.utility.Logger;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.*;
 import java.awt.event.KeyEvent;
 import java.awt.*;
 import javax.swing.*;
 
 public class Tetris extends JFrame implements GGActListener, TetrisBoard {
-    public static final String statisticsFilePath = "statistics.txt";
-    private AbstractPiece currentBlock = null;  // Currently active block
-    private BlockFactory blockFactory;   // block in preview window
-    private int score = 0;
+    public static final String STATISTICS_FILE_PATH = "statistics.txt";
+    public static final String GAMEOVER_SPRITE_PATH = "sprites/gameover.gif";
+    private AbstractPiece currentBlock = null; // Currently active block
+    private final BlockFactory blockFactory; // block in preview window
+    private final StatsManager statsManager;
 
     private boolean isAuto = false;
 
     private int MANUAL_SIMULATION_PERIOD = 300;
     private int MANUAL_DROP_SIMULATION_PERIOD = 50;
     private int AUTO_SIMULATION_PERIOD = 50;
-
 
     Logger logger = new Logger();
 
@@ -42,6 +39,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         tetrisComponents.initComponents(this);
 
         blockFactory = new BlockFactory(properties, this, gameGrid2);
+        statsManager = new StatsManager();
 
         gameGrid1.addActListener(this);
         gameGrid1.setSimulationPeriod(defaultSimulationPeriod());
@@ -49,13 +47,13 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         // Add the first block to start
         currentBlock = blockFactory.createRandomTetrisBlock();
         gameGrid1.addActor(currentBlock, new Location(6, 0));
+        statsManager.recordPiece(currentBlock.getBlockPiece());
         gameGrid1.doRun();
 
         // Do not lose keyboard focus when clicking this window
         gameGrid2.setFocusable(false);
         setTitle("SWEN30006 Tetris Madness");
-        score = 0;
-        showScore(score);
+        showScore(statsManager.getScore());
     }
 
     /**
@@ -71,14 +69,6 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
                 throw new RuntimeException(e);
             }
         }
-        PrintWriter writer = null;
-        try {
-            writer = new PrintWriter(new FileWriter(statisticsFilePath));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        writer.println("Statistics File");
-        writer.flush();
         return logger.getAllLog();
     }
 
@@ -90,11 +80,17 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
      * @param highlight
      */
     public void highlightLocations(Location location, boolean highlight) {
+        if (location == null) {
+            return;
+        }
+
         if (highlight) {
             gameGrid1.getBg().fillCell(location, Color.YELLOW);
         } else {
             gameGrid1.setGridColor(new java.awt.Color(255, 3, 0));
         }
+
+        gameGrid1.refresh();
     }
 
     private int defaultSimulationPeriod() {
@@ -132,6 +128,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     public void onBlockLanded() {
         currentBlock = blockFactory.createRandomTetrisBlock();
         gameGrid1.addActor(currentBlock, new Location(6, 0));
+        statsManager.recordPiece(currentBlock.getBlockPiece());
         moveToNextTetris(currentBlock);
     }
 
@@ -187,9 +184,9 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
                         a.setY(z + 1);
                 }
                 gameGrid1.refresh();
-                score++;
-                showScore(score);
-                logger.logEvent("Score: " + score);
+                statsManager.incrementScore();
+                showScore(statsManager.getScore());
+                logger.logEvent("Score: " + statsManager.getScore());
             }
         }
     }
@@ -206,7 +203,8 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
      * Display the game over
      */
     public void gameOver() {
-        gameGrid1.addActor(new Actor("sprites/gameover.gif"), new Location(5, 5));
+        statsManager.finaliseRound(STATISTICS_FILE_PATH);
+        gameGrid1.addActor(new Actor(GAMEOVER_SPRITE_PATH), new Location(5, 5));
         gameGrid1.doPause();
         if (isAuto) {
             gameGrid1.doPause();
@@ -230,8 +228,8 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         gameGrid1.addActor(currentBlock, new Location(6, 0));
         gameGrid1.doRun();
         gameGrid1.requestFocus();
-        score = 0;
-        showScore(score);
+        statsManager.nextRound();
+        showScore(statsManager.getScore());
     }
 
     private int getDelayTime() {
