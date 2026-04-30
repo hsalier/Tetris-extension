@@ -31,3 +31,5 @@ dist/
 # Gradle
 .idea/**/gradle.xml
 .idea/**/libraries
+
+statistics.txt
