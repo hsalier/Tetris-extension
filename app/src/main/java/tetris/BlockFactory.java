@@ -19,12 +19,15 @@ public class BlockFactory {
     private String[] blockActions;
     private int blockActionIndex;
     private Actor blockPreview;
+    private boolean feat1Active;
 
 
     public BlockFactory(Properties properties, TetrisBoard board, GameGrid previewGrid) {
             this.board = board;
             this.previewGrid = previewGrid;
             this.isAuto = Boolean.parseBoolean(properties.getProperty("isAuto"));
+            /* makes it so only og7 show when feature1 is inactive */
+            this.feat1Active = "active".equals(properties.getProperty("features.1", "inactive"));
 
             this.random = new Random(30006);
 
@@ -49,15 +52,16 @@ public class BlockFactory {
             BlockPieces piece = BlockPieces.getBlockPiece(blockPieces[blockPieceIndex++]);
             return piece;
         }
-
-        int rnd = random.nextInt(7);
+        /* sets upper-bound for piece selection, if feat1 not active only 0-6*/
+        int max = feat1Active ? BlockPieces.values().length : 7;
+        int rnd = random.nextInt(max);
         return BlockPieces.values()[rnd];
     }
 
     /**
      * create a block and assign to a preview mode
      */
-    Actor createRandomTetrisBlock() {
+    AbstractPiece createRandomTetrisBlock() {
         if (blockPreview != null)
             blockPreview.removeSelf();
 
@@ -66,77 +70,35 @@ public class BlockFactory {
         if (blockActions.length > blockActionIndex) {
             currentBlockMove = blockActions[blockActionIndex];
         }
-
         blockActionIndex++;
-        Actor t = null;
-        BlockPieces randomBlockPiece = getNextBlock();
-        switch (randomBlockPiece) {
-            case BlockPieces.I:
-                t = new I(board);
-                if (isAuto) {
-                    ((I) t).setAutoBlockMove(currentBlockMove);
-                }
 
-                I previewI = new I(board);
-                previewI.display(previewGrid, new Location(2, 1));
-                blockPreview = previewI;
-                break;
-            case BlockPieces.J:
-                t = new J(board);
-                if (isAuto) {
-                    ((J) t).setAutoBlockMove(currentBlockMove);
-                }
-                J previewJ = new J(board);
-                previewJ.display(previewGrid, new Location(2, 1));
-                blockPreview = previewJ;
-                break;
-            case BlockPieces.L:
-                t = new L(board);
-                if (isAuto) {
-                    ((L) t).setAutoBlockMove(currentBlockMove);
-                }
-                L previewL = new L(board);
-                previewL.display(previewGrid, new Location(2, 1));
-                blockPreview = previewL;
-                break;
-            case BlockPieces.O:
-                t = new O(board);
-                if (isAuto) {
-                    ((O) t).setAutoBlockMove(currentBlockMove);
-                }
-                O previewO = new O(board);
-                previewO.display(previewGrid, new Location(2, 1));
-                blockPreview = previewO;
-                break;
-            case BlockPieces.S:
-                t = new S(board);
-                if (isAuto) {
-                    ((S) t).setAutoBlockMove(currentBlockMove);
-                }
-                S previewS = new S(board);
-                previewS.display(previewGrid, new Location(2, 1));
-                blockPreview = previewS;
-                break;
-            case BlockPieces.T:
-                t = new T(board);
-                if (isAuto) {
-                    ((T) t).setAutoBlockMove(currentBlockMove);
-                }
-                T previewT = new T(board);
-                previewT.display(previewGrid, new Location(2, 1));
-                blockPreview = previewT;
-                break;
-            case BlockPieces.Z:
-                t = new Z(board);
-                if (isAuto) {
-                    ((Z) t).setAutoBlockMove(currentBlockMove);
-                }
-                Z previewZ = new Z(board);
-                previewZ.display(previewGrid, new Location(2, 1));
-                blockPreview = previewZ;
-                break;
+        BlockPieces piece = getNextBlock();
+        AbstractPiece t = instantiatePiece(piece);
+
+        if (isAuto) {
+            t.setAutoBlockMove(currentBlockMove);
         }
+
+        AbstractPiece preview = instantiatePiece(piece);
+        preview.display(previewGrid, new Location(2, 1));
+        blockPreview = preview;
+
         return t;
+    }
+
+    private AbstractPiece instantiatePiece(BlockPieces piece) {
+        return switch (piece) {
+            case I -> new I(board);
+            case J -> new J(board);
+            case L -> new L(board);
+            case O -> new O(board);
+            case S -> new S(board);
+            case T -> new T(board);
+            case Z -> new Z(board);
+            case CROSS -> new Cross(board);
+            case PLUS -> new Plus(board);
+            case SLASH -> new Slash(board);
+        };
     }
 
     public void reset() {

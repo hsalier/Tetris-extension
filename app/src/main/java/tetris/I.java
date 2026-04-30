@@ -6,14 +6,15 @@ import ch.aplu.jgamegrid.*;
 import java.util.ArrayList;
 
 class I extends AbstractPiece {
-    private final BlockPieces blockPiece = BlockPieces.I;
-    // private Location[][] rotationLocation = new Location[4][4];
-    // private Location[][] relativeHighlightLocations = new Location[4][1];
-    // private Location[][] absoluteHighlightLocations = new Location[4][1];
 
     //set class u also set the rotation
     I(TetrisBoard board) {
         super(board, BlockPieces.I);
+
+        rotationLocation = new Location[4][4];
+        relativeHighlightLocations = new Location[4][1];
+        absoluteHighlightLocations = new Location[4][1];
+
         // rotationId 0
         rotationLocation[0][0] = new Location(new Location(0, 0));
         rotationLocation[1][0] = new Location(new Location(1, 0));
@@ -43,4 +44,5 @@ class I extends AbstractPiece {
         relativeHighlightLocations[2][0] = new Location(new Location(2, 0));
         relativeHighlightLocations[3][0] = new Location(new Location(3, 0));
     }
+}
 

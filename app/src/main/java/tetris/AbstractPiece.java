@@ -7,10 +7,10 @@ import java.util.ArrayList;
 //Abstract class where the different pieces can inherit for to reduce repeated code
 abstract class AbstractPiece extends Actor {
     //this may have to be unique to each piece
-   protected BlockPieces blockPiece;
-    protected Location[][] rotationLocation = new Location[][];
-    protected Location[][] relativeHighlightLocations = new Location[][];
-    protected Location[][] absoluteHighlightLocations = new Location[][];
+    protected BlockPieces blockPiece;
+    protected Location[][] rotationLocation;
+    protected Location[][] relativeHighlightLocations;
+    protected Location[][] absoluteHighlightLocations;
 
     protected TetrisBoard board;
     protected boolean isStarting;
@@ -27,6 +27,7 @@ abstract class AbstractPiece extends Actor {
         this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
+        this.nb=0;
         this.blocks = new ArrayList<TetroBlock>();
         this.autoBlockMove = "";
         this.autoBlockIndex = 0;
@@ -45,6 +46,7 @@ abstract class AbstractPiece extends Actor {
      */
     public void act() {
         if (isStarting) {
+            //**change tetroblock shouldn't be here maybe
             for (TetroBlock a : blocks) {
                 Location loc =
                         new Location(getX() + a.getRelativeLocation(0).x, getY() + a.getRelativeLocation(0).y);
@@ -152,23 +154,27 @@ abstract class AbstractPiece extends Actor {
         advance();
     }
 
-    void rotate() {
-        if (isStarting)
-            return;
+    public boolean isRotatable() {
+        return true;
+    }
 
-        int oldrotationId = rotationId; // Save it
-        rotationId++;
-        if (rotationId == 4)
-            rotationId = 0;
+    void rotate() {
+        if (isStarting || !isRotatable()) {
+            return;
+        }
+
+        int oldRotationId = rotationId; // Save it
+        rotationId = (rotationId + 1) % rotationLocation[0].length;
 
         if (canRotate(rotationId)) {
             for (TetroBlock a : blocks) {
-                Location loc = new Location(getX() + a.getRelativeLocation(rotationId).x, getY() + a.getRelativeLocation(rotationId).y);
+                Location loc = new Location(getX() + a.getRelativeLocation(rotationId).x,
+                                            getY() + a.getRelativeLocation(rotationId).y);
                 a.setLocation(loc);
             }
-        } else
-            rotationId = oldrotationId;  // Restore
-
+        } else {
+            rotationId = oldRotationId; // Restore
+        }
     }
 
     void drop() {
