@@ -23,7 +23,7 @@ public class BlockFactory {
 
     private boolean feat2Active;
     private Location[] spawnLocs;
-    private String[] spawnSpeeds;
+    private int[] spawnSpeeds;
     private int spawnLocIndex;
     private int spawnSpeedsIndex;
 
@@ -60,6 +60,19 @@ public class BlockFactory {
             }else{
                 spawnLocs = new Location[0];
             }
+
+            /* speeed parsgin null */
+            String speedProp = properties.getProperty("speed", "");
+            if(!speedProp.isEmpty()){
+                String[] speedParts = speedProp.split(",");
+                this.spawnSpeeds = new int[speedParts.length];
+                for(int i=0; i<speedParts.length; i++){
+                    this.spawnSpeeds[i] = Integer.parseInt(speedParts[i]);
+                }
+            }else{
+                this.spawnSpeeds = new int[0];
+            }
+
             this.spawnLocIndex = 0;
             this.spawnSpeedsIndex = 0;
     }
@@ -115,7 +128,7 @@ public class BlockFactory {
         //determine speed
         int speed = 1; //1='normal' speed
         if(feat2Active && spawnSpeedsIndex < spawnSpeeds.length){
-            speed = Integer.parseInt(spawnSpeeds[spawnSpeedsIndex]);
+            speed = spawnSpeeds[spawnSpeedsIndex];
             spawnSpeedsIndex++;
         }
 
@@ -144,6 +157,8 @@ public class BlockFactory {
     public void reset() {
         blockActionIndex = 0;
         blockPieceIndex = 0;
+        spawnLocIndex = 0;
+        spawnSpeedsIndex = 0;
         if (blockPreview != null) {
             blockPreview.removeSelf();
             blockPreview = null;

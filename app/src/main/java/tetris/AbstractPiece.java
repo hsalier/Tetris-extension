@@ -70,11 +70,13 @@ abstract class AbstractPiece extends Actor {
             //fall speed
             for (int i = 0; i < fallspeed; i++){
                 if (!advance()) {
-                    if (nb == 0)  // Game is over when tetrisBlock cannot fall down
-                        board.gameOver();
-                    else {
-                        setActEnabled(false);
-                        board.onBlockLanded();
+                    if(i == 0){
+                        if(nb == 0){
+                            board.gameOver();
+                        }else{
+                            setActEnabled(false);
+                            board.onBlockLanded();
+                        }
                     }
                     break;
                 }
