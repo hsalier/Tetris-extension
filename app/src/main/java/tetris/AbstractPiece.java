@@ -15,6 +15,7 @@ abstract class AbstractPiece extends Actor {
     protected TetrisBoard board;
     protected boolean isStarting;
     protected int rotationId;
+    protected int fallspeed;
     protected int nb;
     protected ArrayList<TetroBlock> blocks;
     protected String autoBlockMove = "";
@@ -27,6 +28,7 @@ abstract class AbstractPiece extends Actor {
         this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
+        this.fallspeed = 1; //1 = 'normal' speed
         this.nb=0;
         this.blocks = new ArrayList<TetroBlock>();
         this.autoBlockMove = "";
@@ -63,13 +65,16 @@ abstract class AbstractPiece extends Actor {
             autoMove();
         } else {
             setDirection(90);
-
-            if (!advance()) {
-                if (nb == 0)  // Game is over when tetrisBlock cannot fall down
-                    board.gameOver();
-                else {
-                    setActEnabled(false);
-                    board.onBlockLanded();
+            //fall speed
+            for (int i = 0; i < fallspeed; i++){
+                if (!advance()) {
+                    if (nb == 0)  // Game is over when tetrisBlock cannot fall down
+                        board.gameOver();
+                    else {
+                        setActEnabled(false);
+                        board.onBlockLanded();
+                    }
+                    break;
                 }
             }
             nb++;
@@ -254,6 +259,9 @@ abstract class AbstractPiece extends Actor {
             a.setDirection(dir);
     }
 
+    public void setFallspeed(int speed){
+        this.fallspeed = speed;
+    }
     @Override
     public void move() {
         if (isRemoved())
