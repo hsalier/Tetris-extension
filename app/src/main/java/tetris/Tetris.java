@@ -3,9 +3,6 @@ package tetris;// Tetris.java
 import ch.aplu.jgamegrid.*;
 import tetris.utility.Logger;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.*;
 import java.awt.event.KeyEvent;
 import java.awt.*;
@@ -17,7 +14,6 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     private AbstractPiece currentBlock = null; // Currently active block
     private final BlockFactory blockFactory; // block in preview window
     private final StatsManager statsManager;
-    private int score = 0;
 
     private boolean isAuto = false;
 
@@ -50,9 +46,9 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
 
         // Add the first block to start
         SpawnInfo info = blockFactory.createRandomTetrisBlock();
-        currentBlock = info.piece;
-        currentBlock.setFallspeed(info.speed);
-        gameGrid1.addActor(currentBlock, info.spawnLoc);
+        currentBlock = info.getPiece();
+        currentBlock.setFallspeed(info.getSpeed());
+        gameGrid1.addActor(currentBlock, info.getSpawnLoc());
         statsManager.recordPiece(currentBlock.getBlockPiece());
         gameGrid1.doRun();
 
@@ -133,9 +129,10 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     @Override
     public void onBlockLanded() {
         SpawnInfo info = blockFactory.createRandomTetrisBlock();
-        currentBlock = info.piece;
-        currentBlock.setFallspeed(info.speed);
-        gameGrid1.addActor(currentBlock, info.spawnLoc);
+        currentBlock = info.getPiece();
+        currentBlock.setFallspeed(info.getSpeed());
+        gameGrid1.addActor(currentBlock, info.getSpawnLoc());
+        statsManager.recordPiece(currentBlock.getBlockPiece());
         moveToNextTetris(currentBlock);
     }
 
@@ -233,10 +230,11 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
 
         blockFactory.reset();
         SpawnInfo info = blockFactory.createRandomTetrisBlock();
-        currentBlock = info.piece;
-        currentBlock.setFallspeed(info.speed);
+        currentBlock = info.getPiece();
+        currentBlock.setFallspeed(info.getSpeed());
 
-        gameGrid1.addActor(currentBlock, info.spawnLoc);
+        gameGrid1.addActor(currentBlock, info.getSpawnLoc());
+        statsManager.recordPiece(currentBlock.getBlockPiece());
         gameGrid1.doRun();
         gameGrid1.requestFocus();
         showScore(statsManager.getScore());
@@ -263,5 +261,4 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     public javax.swing.JButton startBtn;
     private TetrisComponents tetrisComponents;
     // End of variables declaration//GEN-END:variables
-
 }

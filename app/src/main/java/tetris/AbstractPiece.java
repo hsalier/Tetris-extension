@@ -1,7 +1,6 @@
 package tetris;
 import ch.aplu.jgamegrid.*;
 
-import java.sql.Array;
 import java.util.ArrayList;
 
 //Abstract class where the different pieces can inherit for to reduce repeated code
