@@ -8,9 +8,9 @@ import java.util.ArrayList;
 abstract class AbstractPiece extends Actor {
     //this may have to be unique to each piece
    protected BlockPieces blockPiece;
-    protected Location[][] rotationLocation = new Location[4][4];
-    protected Location[][] relativeHighlightLocations = new Location[3][2];
-    protected Location[][] absoluteHighlightLocations = new Location[3][2];
+    protected Location[][] rotationLocation = new Location[][];
+    protected Location[][] relativeHighlightLocations = new Location[][];
+    protected Location[][] absoluteHighlightLocations = new Location[][];
 
     protected TetrisBoard board;
     protected boolean isStarting;
