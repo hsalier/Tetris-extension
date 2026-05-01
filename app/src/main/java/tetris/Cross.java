@@ -23,12 +23,10 @@ public class Cross extends NonRotatablePiece {
             blocks.add(new TetroBlock(blockPiece.getBlockIndex(), rotationLocation[i]));
 
         // 3x3 bounding box
-        for (int row = 0; row < 3; row++)
+        for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 relativeHighlightLocations[col][row] = new Location(col, row);
             }
+        }
     }
-
-    @Override
-    public boolean isRotatable() { return false; }
 }

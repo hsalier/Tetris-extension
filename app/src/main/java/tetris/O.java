@@ -17,17 +17,13 @@ class O extends NonRotatablePiece {
         rotationLocation[2][0] = new Location(new Location(1, 1));
         rotationLocation[3][0] = new Location(new Location(0, 1));
 
-        for (int i = 0; i < rotationLocation.length; i++)
+        for (int i = 0; i < rotationLocation.length; i++) {
             blocks.add(new TetroBlock(blockPiece.getBlockIndex(), rotationLocation[i]));
+        }
 
         relativeHighlightLocations[0][0] = new Location(new Location(0, 0));
         relativeHighlightLocations[1][0] = new Location(new Location(1, 0));
         relativeHighlightLocations[0][1] = new Location(new Location(0, 1));
         relativeHighlightLocations[1][1] = new Location(new Location(1, 1));
-    }
-
-    @Override
-    public boolean isRotatable() {
-        return false;
     }
 }
