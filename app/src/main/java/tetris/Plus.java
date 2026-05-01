@@ -2,7 +2,7 @@ package tetris;
 
 import ch.aplu.jgamegrid.Location;
 
-public class Plus extends AbstractPiece {
+public class Plus extends NonRotatablePiece {
 
     Plus(TetrisBoard board) {
         super(board, BlockPieces.PLUS);

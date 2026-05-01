@@ -3,9 +3,7 @@ package tetris;
 
 import ch.aplu.jgamegrid.*;
 
-import java.util.ArrayList;
-
-class L extends AbstractPiece {
+class L extends RotatablePiece {
 
     L(TetrisBoard board) {
         super(board, BlockPieces.L);

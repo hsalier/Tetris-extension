@@ -11,7 +11,7 @@ public class StatsManager {
     private Map<BlockPieces, Integer> pieceCounts;
     private int score;
     private int roundNumber;
-    private StringBuilder allRounds = new StringBuilder();
+    private final StringBuilder allRounds = new StringBuilder();
 
     public StatsManager() {
         this.roundNumber = 1;
@@ -69,7 +69,7 @@ public class StatsManager {
     // Write to file
     private void writeToFile(String filePath) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
-            writer.print(allRounds.toString());
+            writer.print(allRounds);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

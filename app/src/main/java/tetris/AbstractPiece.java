@@ -14,7 +14,7 @@ abstract class AbstractPiece extends Actor {
     protected TetrisBoard board;
     protected boolean isStarting;
     protected int rotationId;
-    protected int fallspeed;
+    protected int fallSpeed;
     protected int nb;
     protected ArrayList<TetroBlock> blocks;
     protected String autoBlockMove = "";
@@ -27,7 +27,7 @@ abstract class AbstractPiece extends Actor {
         this.blockPiece = blockPiece;
         this.isStarting = true;
         this.rotationId = 0;
-        this.fallspeed = 1; //1 = 'normal' speed
+        this.fallSpeed = 1; //1 = 'normal' speed
         this.nb=0;
         this.blocks = new ArrayList<TetroBlock>();
         this.autoBlockMove = "";
@@ -51,7 +51,6 @@ abstract class AbstractPiece extends Actor {
      */
     public void act() {
         if (isStarting) {
-            //**change tetroblock shouldn't be here maybe
             for (TetroBlock a : blocks) {
                 Location loc =
                         new Location(getX() + a.getRelativeLocation(0).x, getY() + a.getRelativeLocation(0).y);
@@ -68,7 +67,7 @@ abstract class AbstractPiece extends Actor {
                 board.prepNextBlock();
             }
             //fall speed
-            for (int i = 0; i < fallspeed; i++){
+            for (int i = 0; i < fallSpeed; i++){
                 if (!advance()) {
                     if(i == 0){
                         if(nb == 0){
@@ -133,7 +132,7 @@ abstract class AbstractPiece extends Actor {
      * Check if the block can be played automatically based on the properties file
      */
     protected boolean canAutoPlay() {
-        if (autoBlockMove != null && !autoBlockMove.equals("")) {
+        if (autoBlockMove != null && !autoBlockMove.isEmpty()) {
             if (autoBlockMove.length() > autoBlockIndex) {
                 return true;
             } else {
@@ -167,36 +166,15 @@ abstract class AbstractPiece extends Actor {
         advance();
     }
 
-    public boolean isRotatable() {
-        return true;
-    }
-
-    void rotate() {
-        if (isStarting || !isRotatable()) {
-            return;
-        }
-
-        int oldRotationId = rotationId; // Save it
-        rotationId = (rotationId + 1) % rotationLocation[0].length;
-
-        if (canRotate(rotationId)) {
-            for (TetroBlock a : blocks) {
-                Location loc = new Location(getX() + a.getRelativeLocation(rotationId).x,
-                                            getY() + a.getRelativeLocation(rotationId).y);
-                a.setLocation(loc);
-            }
-        } else {
-            rotationId = oldRotationId; // Restore
-        }
-    }
-
     void drop() {
         if (isStarting)
             return;
         board.speedup();
     }
 
-    private boolean canRotate(int rotationId) {
+    abstract void rotate();
+
+    protected boolean canRotate(int rotationId) {
         // Check for every rotated tetroBlock within the tetrisBlock
         for (TetroBlock a : blocks) {
             int locationX = getX() + a.getRelativeLocation(rotationId).x;
@@ -263,8 +241,8 @@ abstract class AbstractPiece extends Actor {
             a.setDirection(dir);
     }
 
-    public void setFallspeed(int speed){
-        this.fallspeed = speed;
+    public void setFallSpeed(int speed){
+        this.fallSpeed = speed;
     }
     @Override
     public void move() {

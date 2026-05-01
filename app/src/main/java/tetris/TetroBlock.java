@@ -4,7 +4,7 @@ package tetris;
 import ch.aplu.jgamegrid.*;
 
 public class TetroBlock extends Actor {
-    private Location[] relativeLocation;
+    private final Location[] relativeLocation;
 
     // Display a single square in a Tetris piece
     public TetroBlock(int blockId, Location[] relativeLocation) {

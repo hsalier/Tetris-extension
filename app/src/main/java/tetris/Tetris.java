@@ -18,9 +18,9 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     private boolean isAuto = false;
     private SpawnInfo nextSpawnInfo = null;
 
-    private int MANUAL_SIMULATION_PERIOD = 300;
-    private int MANUAL_DROP_SIMULATION_PERIOD = 50;
-    private int AUTO_SIMULATION_PERIOD = 50;
+    private static final int MANUAL_SIMULATION_PERIOD = 300;
+    private static final int MANUAL_DROP_SIMULATION_PERIOD = 50;
+    private static final int AUTO_SIMULATION_PERIOD = 50;
 
     Logger logger = new Logger();
 
@@ -48,7 +48,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         // Add the first block to start
         SpawnInfo info = blockFactory.createRandomTetrisBlock();
         currentBlock = info.getPiece();
-        currentBlock.setFallspeed(info.getSpeed());
+        currentBlock.setFallSpeed(info.getSpeed());
         gameGrid1.addActor(currentBlock, info.getSpawnLoc());
         statsManager.recordPiece(currentBlock.getBlockPiece());
         gameGrid1.doRun();
@@ -100,7 +100,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         return isAuto ? AUTO_SIMULATION_PERIOD : MANUAL_SIMULATION_PERIOD;
     }
 
-    public void moveToNextTetris(AbstractPiece t) {
+    void moveToNextTetris(AbstractPiece t) {
         currentBlock = t;
         gameGrid1.setSimulationPeriod(defaultSimulationPeriod());
     }
@@ -131,7 +131,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
     public void onBlockLanded() {
         if(nextSpawnInfo != null){
             currentBlock = nextSpawnInfo.getPiece();
-            currentBlock.setFallspeed(nextSpawnInfo.getSpeed());
+            currentBlock.setFallSpeed(nextSpawnInfo.getSpeed());
             gameGrid1.addActor(currentBlock, nextSpawnInfo.getSpawnLoc());
             statsManager.recordPiece(currentBlock.getBlockPiece());
             moveToNextTetris(currentBlock);
@@ -233,7 +233,7 @@ public class Tetris extends JFrame implements GGActListener, TetrisBoard {
         blockFactory.reset();
         SpawnInfo info = blockFactory.createRandomTetrisBlock();
         currentBlock = info.getPiece();
-        currentBlock.setFallspeed(info.getSpeed());
+        currentBlock.setFallSpeed(info.getSpeed());
 
         gameGrid1.addActor(currentBlock, info.getSpawnLoc());
         statsManager.recordPiece(currentBlock.getBlockPiece());

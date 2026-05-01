@@ -1,10 +1,8 @@
 package tetris;
 
-import ch.aplu.jgamegrid.Actor;
 import tetris.utility.PropertiesLoader;
 
 import java.awt.*;
-import java.util.Arrays;
 import java.util.Properties;
 
 public class Driver {
